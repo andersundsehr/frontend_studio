@@ -22,7 +22,6 @@ use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\EventDispatcher\ListenerProvider;
 use TYPO3\CMS\Core\Http\ServerRequest;
-use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Site\Set\SetRegistry;
 use TYPO3\CMS\Core\TypoScript\FrontendTypoScript;
@@ -51,7 +50,6 @@ final class ComponentPreviewWithoutPageTest extends FunctionalTestCase
         $site = $this->get(SiteFinder::class)->getSiteByIdentifier('preview');
         self::assertNotNull($site->getTypoScript());
         $language = $site->getDefaultLanguage();
-        self::assertInstanceOf(SiteLanguage::class, $language);
 
         $queryBuilder = $this->get(ConnectionPool::class)->getQueryBuilderForTable('pages');
         $pageRecord = $queryBuilder
@@ -64,11 +62,8 @@ final class ComponentPreviewWithoutPageTest extends FunctionalTestCase
         $variants = $this->getListedVariants();
         $variant = array_find($variants, static fn(array $variant): bool => $variant['componentName'] === 'site:card' && $variant['variantName'] === 'Default');
         self::assertIsArray($variant);
-        self::assertSame('site:card', $variant['componentName']);
         self::assertSame('Acme\\Preview\\Components', $variant['phpNamespace']);
-        self::assertSame('Default', $variant['variantName']);
         self::assertSame('/__frontendStudio/preview?componentVariant=site%3Acard%3ADefault', $variant['url']);
-        self::assertSame('/__frontendStudio/preview', parse_url($variant['url'], PHP_URL_PATH));
         parse_str(parse_url($variant['url'], PHP_URL_QUERY), $variantQuery);
         $variantIdentifier = $variantQuery['componentVariant'] ?? null;
         self::assertIsString($variantIdentifier);

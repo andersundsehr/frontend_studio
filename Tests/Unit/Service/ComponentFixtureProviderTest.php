@@ -65,7 +65,6 @@ YAML);
 
         $metadata = $this->createProvider()->getFixtureMetadata($this->createResolverDelegate(), 'Card');
 
-        self::assertInstanceOf(ComponentFixtureMetadata::class, $metadata);
         self::assertSame('Default', $metadata->variants[0]->name);
         self::assertSame('Hello', $metadata->variants[0]->values[0]->nativeValue);
         self::assertTrue($metadata->variants[0]->values[1]->nativeValue);

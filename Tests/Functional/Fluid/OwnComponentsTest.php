@@ -764,7 +764,7 @@ final class OwnComponentsTest extends FunctionalTestCase
         );
         if ($inlineAvailable) {
             self::assertSame(1, preg_match('/<code[^>]*data-frontend-studio-fluid-usage-code="inline"[^>]*>(.*?)<\/code>/s', $html, $matches));
-            $inlineSource = $matches[1] ?? '';
+            $inlineSource = $matches[1];
             self::assertStringContainsString('<span class="frontend-studio-variant-html-source__tag">site:card</span>', $inlineSource);
             self::assertStringContainsString('<span class="frontend-studio-variant-html-source__attribute">title</span>', $inlineSource);
             self::assertSame(
