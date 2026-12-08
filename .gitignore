@@ -7,3 +7,5 @@
 /.codex
 /node_modules/
 /Playwright/node_modules/
+# created by pluswerk/grumphp-config, commit it as soon as you need your own skips, sets or rules
+/rector.php

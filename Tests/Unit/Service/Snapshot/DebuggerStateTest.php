@@ -20,6 +20,7 @@ final class DebuggerStateTest extends TestCase
         $original = $state->getValue();
         $state->setValue(null, $alreadyEchoed);
         try {
+            // @phpstan-ignore disallowed.method (the test needs real debug output, it is returned and not printed)
             $render = static fn(): string => DebuggerUtility::var_dump('Example value', return: true);
             $first = DebuggerState::withoutStylesheet($render);
             $second = DebuggerState::withoutStylesheet($render);

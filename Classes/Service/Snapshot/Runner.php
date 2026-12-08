@@ -55,7 +55,12 @@ final readonly class Runner
         return $variants;
     }
 
-    /** @return array{identifier: string, status: string, message: string, path: string, expected: string, actual: string, exception: Throwable|null} */
+    /**
+     * writes the snapshot file if it is missing or $update is true, so two calls can return different results
+     *
+     * @phpstan-impure
+     * @return array{identifier: string, status: string, message: string, path: string, expected: string, actual: string, exception: Throwable|null}
+     */
     public function run(string $identifier, string $site, string $language, bool $update = false): array
     {
         $path = '';
